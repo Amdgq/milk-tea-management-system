@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>悦茶时光 - 奶茶店管理系统</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fas fa-coffee"></i>
+                <h2>悦茶时光</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>仪表盘</span>
+                </li>
+                <li class="nav-item" data-page="products">
+                    <i class="fas fa-coffee"></i>
+                    <span>产品管理</span>
+                </li>
+                <li class="nav-item" data-page="orders">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>订单管理</span>
+                </li>
+                <li class="nav-item" data-page="members">
+                    <i class="fas fa-users"></i>
+                    <span>会员管理</span>
+                </li>
+                <li class="nav-item" data-page="inventory">
+                    <i class="fas fa-boxes"></i>
+                    <span>库存管理</span>
+                </li>
+                <li class="nav-item" data-page="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>报表统计</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 头部 -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 id="page-title">仪表盘</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span>管理员</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 仪表盘页面 -->
+            <div id="dashboard" class="page active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>今日营业额</h3>
+                            <p class="stat-value">¥2,580</p>
+                            <span class="stat-change positive">+12.5%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>今日订单</h3>
+                            <p class="stat-value">156</p>
+                            <span class="stat-change positive">+8.3%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>会员总数</h3>
+                            <p class="stat-value">1,248</p>
+                            <span class="stat-change positive">+5.2%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-coffee"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>热销产品</h3>
+                            <p class="stat-value">珍珠奶茶</p>
+                            <span class="stat-change">销量: 45杯</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-charts">
+                    <div class="chart-container">
+                        <h3>本周销售趋势</h3>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-line"></i>
+                            <p>销售趋势图表</p>
+                        </div>
+                    </div>
+                    <div class="recent-orders">
+                        <h3>最近订单</h3>
+                        <div class="order-list">
+                            <div class="order-item">
+                                <div class="order-info">
+                                    <span class="order-id">#001</span>
+                                    <span class="order-product">珍珠奶茶 x2</span>
+                                </div>
+                                <div class="order-amount">¥36</div>
+                                <div class="order-status completed">已完成</div>
+                            </div>
+                            <div class="order-item">
+                                <div class="order-info">
+                                    <span class="order-id">#002</span>
+                                    <span class="order-product">芒果布丁 x1</span>
+                                </div>
+                                <div class="order-amount">¥22</div>
+                                <div class="order-status processing">制作中</div>
+                            </div>
+                            <div class="order-item">
+                                <div class="order-info">
+                                    <span class="order-id">#003</span>
+                                    <span class="order-product">红豆奶茶 x1</span>
+                                </div>
+                                <div class="order-amount">¥18</div>
+                                <div class="order-status pending">待制作</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品管理页面 -->
+            <div id="products" class="page">
+                <div class="page-header">
+                    <h2>产品管理</h2>
+                    <button class="btn btn-primary" onclick="showAddProductModal()">
+                        <i class="fas fa-plus"></i> 添加产品
+                    </button>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/200x150/ff6b6b/ffffff?text=珍珠奶茶" alt="珍珠奶茶">
+                        <div class="product-info">
+                            <h3>珍珠奶茶</h3>
+                            <p class="product-price">¥18</p>
+                            <p class="product-desc">经典珍珠奶茶，香浓顺滑</p>
+                            <div class="product-actions">
+                                <button class="btn btn-sm btn-outline">编辑</button>
+                                <button class="btn btn-sm btn-danger">删除</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/200x150/4ecdc4/ffffff?text=芒果布丁" alt="芒果布丁">
+                        <div class="product-info">
+                            <h3>芒果布丁</h3>
+                            <p class="product-price">¥22</p>
+                            <p class="product-desc">新鲜芒果制作，口感丰富</p>
+                            <div class="product-actions">
+                                <button class="btn btn-sm btn-outline">编辑</button>
+                                <button class="btn btn-sm btn-danger">删除</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/200x150/45b7d1/ffffff?text=红豆奶茶" alt="红豆奶茶">
+                        <div class="product-info">
+                            <h3>红豆奶茶</h3>
+                            <p class="product-price">¥16</p>
+                            <p class="product-desc">香甜红豆配奶茶，温暖味道</p>
+                            <div class="product-actions">
+                                <button class="btn btn-sm btn-outline">编辑</button>
+                                <button class="btn btn-sm btn-danger">删除</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 订单管理页面 -->
+            <div id="orders" class="page">
+                <div class="page-header">
+                    <h2>订单管理</h2>
+                    <div class="filter-tabs">
+                        <button class="tab-btn active">全部</button>
+                        <button class="tab-btn">待制作</button>
+                        <button class="tab-btn">制作中</button>
+                        <button class="tab-btn">已完成</button>
+                    </div>
+                </div>
+                <div class="orders-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>订单号</th>
+                                <th>产品</th>
+                                <th>数量</th>
+                                <th>金额</th>
+                                <th>状态</th>
+                                <th>时间</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#001</td>
+                                <td>珍珠奶茶</td>
+                                <td>2</td>
+                                <td>¥36</td>
+                                <td><span class="status completed">已完成</span></td>
+                                <td>14:30</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline">详情</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#002</td>
+                                <td>芒果布丁</td>
+                                <td>1</td>
+                                <td>¥22</td>
+                                <td><span class="status processing">制作中</span></td>
+                                <td>14:45</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary">完成</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#003</td>
+                                <td>红豆奶茶</td>
+                                <td>1</td>
+                                <td>¥18</td>
+                                <td><span class="status pending">待制作</span></td>
+                                <td>14:50</td>
+                                <td>
+                                    <button class="btn btn-sm btn-success">开始制作</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 会员管理页面 -->
+            <div id="members" class="page">
+                <div class="page-header">
+                    <h2>会员管理</h2>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus"></i> 添加会员
+                    </button>
+                </div>
+                <div class="members-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>会员号</th>
+                                <th>姓名</th>
+                                <th>电话</th>
+                                <th>积分</th>
+                                <th>等级</th>
+                                <th>注册时间</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>M001</td>
+                                <td>张小明</td>
+                                <td>138****1234</td>
+                                <td>580</td>
+                                <td><span class="member-level gold">金卡</span></td>
+                                <td>2024-01-15</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline">编辑</button>
+                                    <button class="btn btn-sm btn-success">充值</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>M002</td>
+                                <td>李小红</td>
+                                <td>139****5678</td>
+                                <td>320</td>
+                                <td><span class="member-level silver">银卡</span></td>
+                                <td>2024-02-20</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline">编辑</button>
+                                    <button class="btn btn-sm btn-success">充值</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 库存管理页面 -->
+            <div id="inventory" class="page">
+                <div class="page-header">
+                    <h2>库存管理</h2>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus"></i> 添加库存
+                    </button>
+                </div>
+                <div class="inventory-grid">
+                    <div class="inventory-card">
+                        <div class="inventory-icon">
+                            <i class="fas fa-coffee"></i>
+                        </div>
+                        <div class="inventory-info">
+                            <h3>茶叶</h3>
+                            <p class="inventory-stock">库存: 50kg</p>
+                            <p class="inventory-status low">库存偏低</p>
+                        </div>
+                    </div>
+                    <div class="inventory-card">
+                        <div class="inventory-icon">
+                            <i class="fas fa-circle"></i>
+                        </div>
+                        <div class="inventory-info">
+                            <h3>珍珠</h3>
+                            <p class="inventory-stock">库存: 20kg</p>
+                            <p class="inventory-status normal">库存正常</p>
+                        </div>
+                    </div>
+                    <div class="inventory-card">
+                        <div class="inventory-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="inventory-info">
+                            <h3>牛奶</h3>
+                            <p class="inventory-stock">库存: 100L</p>
+                            <p class="inventory-status normal">库存正常</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 报表统计页面 -->
+            <div id="reports" class="page">
+                <div class="page-header">
+                    <h2>报表统计</h2>
+                    <div class="date-filter">
+                        <input type="date" class="form-input">
+                        <span>至</span>
+                        <input type="date" class="form-input">
+                        <button class="btn btn-primary">查询</button>
+                    </div>
+                </div>
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <h3>销售报表</h3>
+                        <div class="report-chart">
+                            <i class="fas fa-chart-pie"></i>
+                            <p>销售数据图表</p>
+                        </div>
+                    </div>
+                    <div class="report-card">
+                        <h3>产品销量排行</h3>
+                        <div class="ranking-list">
+                            <div class="ranking-item">
+                                <span class="rank">1</span>
+                                <span class="product">珍珠奶茶</span>
+                                <span class="sales">156杯</span>
+                            </div>
+                            <div class="ranking-item">
+                                <span class="rank">2</span>
+                                <span class="product">芒果布丁</span>
+                                <span class="sales">98杯</span>
+                            </div>
+                            <div class="ranking-item">
+                                <span class="rank">3</span>
+                                <span class="product">红豆奶茶</span>
+                                <span class="sales">87杯</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 添加产品模态框 -->
+    <div id="addProductModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>添加新产品</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label>产品名称</label>
+                        <input type="text" class="form-input" placeholder="请输入产品名称">
+                    </div>
+                    <div class="form-group">
+                        <label>产品价格</label>
+                        <input type="number" class="form-input" placeholder="请输入价格">
+                    </div>
+                    <div class="form-group">
+                        <label>产品描述</label>
+                        <textarea class="form-input" placeholder="请输入产品描述"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>产品图片</label>
+                        <input type="file" class="form-input" accept="image/*">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal()">取消</button>
+                <button class="btn btn-primary">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
